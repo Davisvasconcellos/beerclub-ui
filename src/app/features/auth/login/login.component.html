@@ -1,0 +1,167 @@
+<div class="login-container">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-md-6 col-lg-4">
+        <div class="card shadow-lg border-0">
+          <div class="card-body p-5">
+            <!-- Logo e Título -->
+            <div class="text-center mb-4">
+              <div class="logo-container mb-3">
+                <div class="logo-gradient">
+                  <i class="bi bi-cup-hot-fill fs-1"></i>
+                </div>
+              </div>
+              <h2 class="fw-bold text-gradient mb-2">MEUFOOD</h2>
+              <p class="text-muted">Sistema de Gestão para Bares</p>
+              <small class="text-muted">Faça login para continuar</small>
+            </div>
+
+            <!-- Formulário de Login -->
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <input
+                    type="email"
+                    id="email"
+                    formControlName="email"
+                    class="form-control"
+                    [class.is-invalid]="f['email'].touched && f['email'].errors"
+                    placeholder="seu@email.com"
+                    autocomplete="email"
+                    (input)="onInputChange()"
+                  >
+                </div>
+                <div *ngIf="f['email'].touched && f['email'].errors" class="invalid-feedback d-block">
+                  <div *ngIf="f['email'].errors['required']">Email é obrigatório</div>
+                  <div *ngIf="f['email'].errors['email']">Email inválido</div>
+                </div>
+              </div>
+
+              <!-- Senha -->
+              <div class="mb-4">
+                <label for="password" class="form-label">Senha</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock"></i>
+                  </span>
+                  <input
+                    type="password"
+                    id="password"
+                    formControlName="password"
+                    class="form-control"
+                    [class.is-invalid]="f['password'].touched && f['password'].errors"
+                    placeholder="Sua senha"
+                    autocomplete="current-password"
+                    (input)="onInputChange()"
+                  >
+                </div>
+                <div *ngIf="f['password'].touched && f['password'].errors" class="invalid-feedback d-block">
+                  <div *ngIf="f['password'].errors['required']">Senha é obrigatória</div>
+                  <div *ngIf="f['password'].errors['minlength']">Senha deve ter pelo menos 6 caracteres</div>
+                </div>
+              </div>
+
+              <!-- Checkbox Lembrar-me -->
+              <div class="mb-3 form-check">
+                <input
+                  type="checkbox"
+                  id="rememberMe"
+                  formControlName="rememberMe"
+                  class="form-check-input"
+                >
+                <label for="rememberMe" class="form-check-label">Lembrar-me</label>
+              </div>
+
+              <!-- Mensagem de Erro -->
+              <div *ngIf="error" class="alert alert-danger mb-3" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                {{ error }}
+              </div>
+
+              <!-- Botão de Login -->
+              <button
+                type="submit"
+                class="btn btn-gradient w-100 mb-3"
+                [disabled]="loginForm.invalid || loading"
+              >
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                <i *ngIf="!loading" class="bi bi-box-arrow-in-right me-2"></i>
+                {{ loading ? 'Entrando...' : 'Entrar' }}
+              </button>
+
+              <!-- Link para registro -->
+              <div class="text-center mt-3">
+                <span>Não tem uma conta?</span>
+                <button type="button" class="btn btn-warning register-btn" (click)="goToRegister()">
+                  Registre-se
+                </button>
+              </div>
+
+              <!-- Links Adicionais -->
+              <div class="text-center">
+                <a href="#" class="text-decoration-none text-muted small">
+                  Esqueceu sua senha?
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Credenciais de Teste -->
+        <div class="mt-4">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-gradient text-white">
+              <i class="bi bi-info-circle me-2"></i>
+              Credenciais de Teste
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="border-0">Perfil</th>
+                      <th class="border-0">Email</th>
+                      <th class="border-0">Senha</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge bg-primary">Master</span></td>
+                      <td><code class="bg-light px-2 py-1 rounded">master&#64;meufood.com</code></td>
+                      <td><code class="bg-light px-2 py-1 rounded">123456</code></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-success">Admin</span></td>
+                      <td><code class="bg-light px-2 py-1 rounded">admin&#64;meufood.com</code></td>
+                      <td><code class="bg-light px-2 py-1 rounded">123456</code></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-warning text-dark">Gerente</span></td>
+                      <td><code class="bg-light px-2 py-1 rounded">joao&#64;bardojoao.com</code></td>
+                      <td><code class="bg-light px-2 py-1 rounded">123456</code></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-info">Garçom</span></td>
+                      <td><code class="bg-light px-2 py-1 rounded">garcom&#64;meufood.com</code></td>
+                      <td><code class="bg-light px-2 py-1 rounded">123456</code></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-secondary">Cliente</span></td>
+                      <td><code class="bg-light px-2 py-1 rounded">cliente&#64;meufood.com</code></td>
+                      <td><code class="bg-light px-2 py-1 rounded">123456</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

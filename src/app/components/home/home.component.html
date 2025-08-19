@@ -1,0 +1,482 @@
+<!-- Cartão do usuário -->
+<div class="credit-card mb-4 fade-in">
+  <h5 class="text-white mb-2">
+    <i class="bi bi-person-circle me-2"></i>
+    {{ getRoleDisplayName() }}
+  </h5>
+  <p class="mb-0 fs-4 fw-bold text-white">{{ currentUser?.name || 'Usuário' }}</p>
+  <small class="text-white-50">{{ getRoleDescription() }}</small>
+</div>
+
+<!-- Informações específicas por perfil -->
+<div class="row mb-4">
+  <!-- Master Admin -->
+  <div class="col-12" *ngIf="isMaster()">
+    <div class="alert alert-info border-0 shadow-sm">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-shield-check fs-4 text-info me-3"></i>
+        <div>
+          <h6 class="mb-1">Master Administrador</h6>
+          <p class="mb-0 small">Você tem acesso total ao sistema. Pode gerenciar todas as lojas, usuários e configurações globais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin -->
+  <div class="col-12" *ngIf="isAdmin()">
+    <div class="alert alert-primary border-0 shadow-sm">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-gear fs-4 text-primary me-3"></i>
+        <div>
+          <h6 class="mb-1">Administrador</h6>
+          <p class="mb-0 small">Gerencie produtos, pedidos, funcionários e configurações da sua loja.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gerente -->
+  <div class="col-12" *ngIf="isGerente()">
+    <div class="alert alert-success border-0 shadow-sm">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-graph-up fs-4 text-success me-3"></i>
+        <div>
+          <h6 class="mb-1">Gerente</h6>
+          <p class="mb-0 small">Acompanhe vendas, controle estoque e gerencie operações do estabelecimento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garçom -->
+  <div class="col-12" *ngIf="isGarcom()">
+    <div class="alert alert-warning border-0 shadow-sm">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-cup-hot fs-4 text-warning me-3"></i>
+        <div>
+          <h6 class="mb-1">Garçom</h6>
+          <p class="mb-0 small">Registre pedidos, acompanhe mesas e forneça atendimento de qualidade aos clientes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cliente -->
+  <div class="col-12" *ngIf="isCliente()">
+    <div class="alert alert-secondary border-0 shadow-sm">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-heart fs-4 text-secondary me-3"></i>
+        <div>
+          <h6 class="mb-1">Cliente</h6>
+          <p class="mb-0 small">Visualize produtos, faça pedidos e acompanhe suas comandas de forma fácil e rápida.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Conteúdo específico por perfil -->
+<div class="row mb-4">
+  <!-- Master Admin - Estatísticas Globais -->
+  <div class="col-12" *ngIf="isMaster()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-graph-up text-info me-2"></i>
+        Estatísticas Globais
+      </h5>
+      <span class="badge bg-info">Sistema</span>
+    </div>
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-shop text-primary fs-1 mb-2"></i>
+            <h6 class="card-title">Lojas Ativas</h6>
+            <h4 class="text-primary">12</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-people text-success fs-1 mb-2"></i>
+            <h6 class="card-title">Usuários</h6>
+            <h4 class="text-success">1.247</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-cart text-warning fs-1 mb-2"></i>
+            <h6 class="card-title">Pedidos Hoje</h6>
+            <h4 class="text-warning">89</h4>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-currency-dollar text-danger fs-1 mb-2"></i>
+            <h6 class="card-title">Faturamento</h6>
+            <h4 class="text-danger">R$ 15.2k</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin - Gestão da Loja -->
+  <div class="col-12" *ngIf="isAdmin()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-gear text-primary me-2"></i>
+        Gestão da Loja
+      </h5>
+      <span class="badge bg-primary">Admin</span>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-box text-primary fs-1 mb-2"></i>
+            <h6 class="card-title">Produtos</h6>
+            <p class="text-muted">Gerencie o catálogo</p>
+            <button class="btn btn-outline-primary btn-sm">Ver Produtos</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-people text-success fs-1 mb-2"></i>
+            <h6 class="card-title">Funcionários</h6>
+            <p class="text-muted">Controle de acesso</p>
+            <button class="btn btn-outline-success btn-sm">Gerenciar</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-graph-up text-warning fs-1 mb-2"></i>
+            <h6 class="card-title">Relatórios</h6>
+            <p class="text-muted">Análise de vendas</p>
+            <button class="btn btn-outline-warning btn-sm">Ver Relatórios</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gerente - Operações -->
+  <div class="col-12" *ngIf="isGerente()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-graph-up text-success me-2"></i>
+        Operações
+      </h5>
+      <span class="badge bg-success">Gerente</span>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h6 class="card-title">
+              <i class="bi bi-cart text-success me-2"></i>
+              Vendas de Hoje
+            </h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h4 class="text-success mb-0">R$ 2.847</h4>
+                <small class="text-muted">+12% vs ontem</small>
+              </div>
+              <div class="text-end">
+                <div class="badge bg-success">23 pedidos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h6 class="card-title">
+              <i class="bi bi-box text-warning me-2"></i>
+              Estoque
+            </h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h4 class="text-warning mb-0">87%</h4>
+                <small class="text-muted">Produtos em estoque</small>
+              </div>
+              <div class="text-end">
+                <div class="badge bg-warning">3 baixo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garçom - Atendimento -->
+  <div class="col-12" *ngIf="isGarcom()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-cup-hot text-warning me-2"></i>
+        Atendimento
+      </h5>
+      <span class="badge bg-warning">Garçom</span>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-table text-warning fs-1 mb-2"></i>
+            <h6 class="card-title">Mesas Ativas</h6>
+            <h4 class="text-warning">8</h4>
+            <button class="btn btn-outline-warning btn-sm">Ver Mesas</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body text-center">
+            <i class="bi bi-clock text-info fs-1 mb-2"></i>
+            <h6 class="card-title">Pedidos Pendentes</h6>
+            <h4 class="text-info">5</h4>
+            <button class="btn btn-outline-info btn-sm">Ver Pedidos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cliente - Promoções -->
+  <div class="col-12" *ngIf="isCliente()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-star-fill text-warning me-2"></i>
+        Promoções
+      </h5>
+      <span class="badge bg-warning">{{ promos.length }}</span>
+    </div>
+<div class="promo-carousel mb-4">
+      <div class="promo-card fade-in" *ngFor="let promo of promos; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <strong class="text-white">{{ promo.title }}</strong>
+          <i class="bi bi-gift text-white-50"></i>
+        </div>
+        <p class="mb-3 text-white-75">{{ promo.description }}</p>
+        <button class="btn btn-light btn-sm" (click)="usePromo(promo)">
+          <i class="bi bi-check-circle me-1"></i>
+          {{ promo.buttonText }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Conteúdo específico por perfil - Segunda seção -->
+<div class="row mb-4">
+  <!-- Master Admin - Lojas Gerenciadas -->
+  <div class="col-12" *ngIf="isMaster()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-shop text-info me-2"></i>
+        Lojas Gerenciadas
+      </h5>
+      <span class="badge bg-info">12 lojas</span>
+    </div>
+    <div class="row">
+      <div class="col-md-4 mb-3" *ngFor="let i of [1,2,3]">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-shop text-primary me-2"></i>
+              <h6 class="card-title mb-0">Bar {{ i }}</h6>
+            </div>
+            <p class="text-muted small mb-2">Rua das Flores, {{ i }}23</p>
+            <div class="d-flex justify-content-between">
+              <span class="badge bg-success">Ativa</span>
+              <small class="text-muted">R$ {{ 2 + i }}.5k hoje</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin - Resumo da Loja -->
+  <div class="col-12" *ngIf="isAdmin()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-receipt text-primary me-2"></i>
+        Resumo da Loja
+      </h5>
+      <span class="badge bg-primary">Hoje</span>
+    </div>
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-cart text-primary fs-1 mb-2"></i>
+            <h6 class="card-title">Pedidos</h6>
+            <h4 class="text-primary">23</h4>
+            <small class="text-muted">+5 vs ontem</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-currency-dollar text-success fs-1 mb-2"></i>
+            <h6 class="card-title">Faturamento</h6>
+            <h4 class="text-success">R$ 2.8k</h4>
+            <small class="text-muted">+12% vs ontem</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-people text-info fs-1 mb-2"></i>
+            <h6 class="card-title">Clientes</h6>
+            <h4 class="text-info">18</h4>
+            <small class="text-muted">Novos: 3</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <i class="bi bi-star text-warning fs-1 mb-2"></i>
+            <h6 class="card-title">Avaliação</h6>
+            <h4 class="text-warning">4.8</h4>
+            <small class="text-muted">★★★★★</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gerente - Atividades Recentes -->
+  <div class="col-12" *ngIf="isGerente()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-clock-history text-success me-2"></i>
+        Atividades Recentes
+      </h5>
+      <span class="badge bg-success">Hoje</span>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="list-group list-group-flush">
+          <div class="list-group-item border-0 px-0" *ngFor="let activity of ['Pedido #123 finalizado', 'Estoque de cerveja atualizado', 'Novo funcionário cadastrado', 'Relatório de vendas gerado']; let i = index">
+            <div class="d-flex align-items-center">
+              <div class="bg-success rounded-circle p-2 me-3">
+                <i class="bi bi-check text-white"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="mb-0">{{ activity }}</h6>
+                <small class="text-muted">{{ 10 - i * 2 }}:{{ 30 - i * 5 }} - há {{ i + 1 }} hora{{ i > 0 ? 's' : '' }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garçom - Pedidos Recentes -->
+  <div class="col-12" *ngIf="isGarcom()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-clock text-warning me-2"></i>
+        Pedidos Recentes
+      </h5>
+      <span class="badge bg-warning">5 pendentes</span>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <div class="list-group list-group-flush">
+          <div class="list-group-item border-0 px-0" *ngFor="let order of ['Mesa 3 - 2x Chopp', 'Mesa 7 - 1x Porção', 'Mesa 1 - 3x Caipirinha']; let i = index">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <div class="bg-warning rounded-circle p-2 me-3">
+                  <i class="bi bi-clock text-white"></i>
+                </div>
+                <div>
+                  <h6 class="mb-0">{{ order }}</h6>
+                  <small class="text-muted">Mesa {{ 1 + i * 2 }} - há {{ 5 + i * 3 }} min</small>
+                </div>
+              </div>
+              <button class="btn btn-outline-warning btn-sm">Atender</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cliente - Comanda do dia -->
+  <div class="col-12" *ngIf="isCliente()">
+    <div class="d-flex align-items-center mb-3">
+      <h5 class="mb-0 me-2">
+        <i class="bi bi-receipt me-2 text-primary"></i>
+        Comanda de {{ today | date:'dd/MM/yyyy' }}
+      </h5>
+      <span class="badge bg-success">{{ orderItems.length }} itens</span>
+    </div>
+
+<!-- Box com resumo financeiro -->
+<div class="d-flex gap-3 mb-4">
+      <div class="flex-fill bg-white rounded-3 p-3 text-center border shadow-sm">
+        <div class="text-muted small mb-1">
+          <i class="bi bi-cash-stack me-1"></i>
+          Gasto total
+        </div>
+        <div class="fw-bold fs-4 text-danger">R$ {{ totalSpent | number:'1.2-2' }}</div>
+      </div>
+      <div class="flex-fill bg-white rounded-3 p-3 text-center border shadow-sm">
+        <div class="text-muted small mb-1">
+          <i class="bi bi-piggy-bank me-1"></i>
+          Economia total
+  </div>
+        <div class="fw-bold fs-4 text-success">R$ {{ totalSaved | number:'1.2-2' }}</div>
+  </div>
+</div>
+
+<!-- Lista de produtos -->
+<div class="list-group mb-5">
+      <div class="list-group-item d-flex gap-3 border-0 bg-white shadow-sm mb-2 rounded-3 fade-in" 
+           *ngFor="let item of orderItems; let i = index" 
+           [style.animation-delay]="i * 0.1 + 's'">
+        <img [src]="item.image" width="60" height="60" class="rounded-3 shadow-sm" [alt]="item.name">
+    <div class="flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start">
+        <div>
+              <strong class="text-dark">{{ item.name }}</strong><br />
+              <small class="text-muted">
+                <i class="bi bi-clock me-1"></i>
+                Pago às {{ item.paidAt | date:'HH:mm' }}
+              </small>
+        </div>
+        <div class="text-end">
+              <span class="text-muted text-decoration-line-through d-block small">R${{ item.originalPrice | number:'1.2-2' }}</span>
+              <span class="text-success fw-bold fs-6">R${{ item.finalPrice | number:'1.2-2' }}</span>
+            </div>
+          </div>
+          <div class="mt-2">
+            <span class="badge bg-success-subtle text-success">
+              <i class="bi bi-check-circle me-1"></i>
+              Economizou R${{ item.saved | number:'1.2-2' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div> 

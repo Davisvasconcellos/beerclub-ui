@@ -1,0 +1,40 @@
+{
+    "name": "beerclub",
+    "version": "1.0.0",
+    "description": "Sistema para bares e restaurantes - BeerClub",
+    "main": "index.js",
+    "scripts": {
+        "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "dev:frontend": "cd frontend && npm start",
+        "dev:backend": "cd backend && npm run dev",
+        "build": "cd frontend && npm run build",
+        "start": "cd backend && npm start",
+        "test": "cd frontend && npm test && cd ../backend && npm test"
+    },
+    "keywords": ["beerclub", "bar", "restaurant", "angular", "nodejs"],
+    "author": "BeerClub Team",
+    "license": "MIT",
+    "dependencies": {
+        "@angular/animations": "20.1.5",
+        "@angular/common": "20.1.5",
+        "@angular/compiler": "20.1.5",
+        "@angular/core": "20.1.5",
+        "@angular/forms": "20.1.5",
+        "@angular/platform-browser": "20.1.5",
+        "@angular/platform-browser-dynamic": "20.1.5",
+        "@angular/router": "20.1.5",
+        "rxjs": "^7.8.1",
+        "tslib": "^2.6.2",
+        "zone.js": "^0.15.0",
+        "bootstrap": "^5.3.3"
+    },
+    "devDependencies": {
+        "@angular/cli": "20.1.5",
+        "@angular/compiler-cli": "20.1.5",
+        "@angular-devkit/build-angular": "20.1.5",
+        "typescript": "5.8.3",
+        "concurrently": "^8.2.2",
+        "@types/node": "20"
+    }
+}

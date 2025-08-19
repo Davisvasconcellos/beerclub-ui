@@ -1,0 +1,70 @@
+<!-- Header com logo -->
+<div class="header-bar" *ngIf="isAuthenticated && !isLoginPage">
+  <div class="logo text-gradient fw-bold">MeuFood</div>
+  <div class="ms-auto d-flex align-items-center">
+    <div class="me-3 d-none d-sm-block">
+      <small class="text-muted">Olá, {{ currentUser?.name || 'Usuário' }}</small>
+    </div>
+    <button class="btn btn-link text-dark" (click)="toggleMenu()">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Sidebar Desktop -->
+<div class="sidebar-desktop d-none d-md-flex flex-column" *ngIf="isAuthenticated && !isLoginPage">
+  <a routerLink="/" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-house-door"></i>
+    <span>Home</span>
+  </a>
+  <a routerLink="/orders" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-list-ul"></i>
+    <span>Pedidos</span>
+  </a>
+  <a routerLink="/delivery" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-truck"></i>
+    <span>Delivery</span>
+  </a>
+  <a routerLink="/profile" routerLinkActive="active" class="nav-link">
+    <i class="bi bi-person"></i>
+    <span>Perfil</span>
+  </a>
+</div>
+
+<!-- Conteúdo principal -->
+<main [class.container]="!isLoginPage" [class.mt-4]="!isLoginPage" [class.with-sidebar]="isAuthenticated && !isLoginPage">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer navbar (mobile only) -->
+<nav class="navbar navbar-light bg-white border-top fixed-bottom d-md-none footer-navbar shadow-sm" *ngIf="isAuthenticated && !isLoginPage">
+  <div class="container d-flex justify-content-around">
+    <a routerLink="/" routerLinkActive="active" class="text-center text-dark text-decoration-none nav-link">
+      <i class="bi bi-house-door fs-4"></i><br><small>Home</small>
+    </a>
+    <a routerLink="/orders" routerLinkActive="active" class="text-center text-dark text-decoration-none nav-link">
+      <i class="bi bi-list-ul fs-4"></i><br><small>Pedidos</small>
+    </a>
+    <a routerLink="/delivery" routerLinkActive="active" class="text-center text-dark text-decoration-none nav-link">
+      <i class="bi bi-truck fs-4"></i><br><small>Delivery</small>
+    </a>
+    <a routerLink="/profile" routerLinkActive="active" class="text-center text-dark text-decoration-none nav-link">
+      <i class="bi bi-person fs-4"></i><br><small>Perfil</small>
+    </a>
+  </div>
+</nav>
+
+<!-- Offcanvas menu (mobile) -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="menuOffcanvas" aria-labelledby="menuOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="menuOffcanvasLabel">Meu Perfil</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-unstyled">
+      <li><a routerLink="/profile" class="text-decoration-none" (click)="closeOffcanvas()">Perfil</a></li>
+      <li><a routerLink="/history" class="text-decoration-none" (click)="closeOffcanvas()">Histórico</a></li>
+      <li><a href="#" class="text-decoration-none" (click)="logout()">Sair</a></li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,186 @@
+<div class="delivery-container">
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="mb-0">
+              <i class="bi bi-truck me-2"></i>
+              Entregas
+            </h2>
+            <p class="text-muted mb-0">Gerencie as entregas dos pedidos</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary" (click)="loadDeliveries()">
+              <i class="bi bi-arrow-clockwise me-1"></i>
+              Atualizar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="row">
+      <div class="col-12 text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Carregando...</span>
+        </div>
+        <p class="mt-2">Carregando entregas...</p>
+      </div>
+    </div>
+
+    <!-- Erro -->
+    <div *ngIf="error && !loading" class="row">
+      <div class="col-12">
+        <div class="alert alert-danger" role="alert">
+          <i class="bi bi-exclamation-triangle me-2"></i>
+          {{ error }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de Entregas -->
+    <div *ngIf="!loading && !error" class="row">
+      <div class="col-12">
+        <div class="row">
+          <div *ngFor="let delivery of deliveries" class="col-lg-6 col-xl-4 mb-4">
+            <div class="card h-100">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">
+                  <i class="bi bi-box me-2"></i>
+                  Entrega #{{ delivery.id }}
+                </h6>
+                <span class="badge" [ngClass]="getStatusBadgeClass(delivery.delivery_status)">
+                  {{ getStatusText(delivery.delivery_status) }}
+                </span>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <strong>Pedido:</strong> #{{ delivery.order_id }}
+                  <br>
+                  <strong>Cliente:</strong> {{ delivery.order?.customer_name }}
+                </div>
+                
+                <div class="mb-3">
+                  <strong>Endereço:</strong>
+                  <p class="text-muted mb-1">{{ delivery.delivery_address }}</p>
+                </div>
+                
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <strong>Tempo Estimado:</strong>
+                    <br>
+                    <span class="text-primary">{{ delivery.estimated_time }}</span>
+                  </div>
+                  <div class="col-6">
+                    <strong>Taxa de Entrega:</strong>
+                    <br>
+                    <span class="text-success">R$ {{ delivery.delivery_fee.toFixed(2) }}</span>
+                  </div>
+                </div>
+                
+                <div class="mb-3">
+                  <strong>Valor do Pedido:</strong>
+                  <br>
+                  <span class="fw-bold">R$ {{ delivery.order?.total_amount?.toFixed(2) }}</span>
+                </div>
+                
+                <div class="mb-3">
+                  <strong>Criado em:</strong>
+                  <br>
+                  <small class="text-muted">{{ delivery.created_at | date:'dd/MM/yyyy HH:mm' }}</small>
+                </div>
+                
+                <div *ngIf="delivery.actual_delivery_time" class="mb-3">
+                  <strong>Entregue em:</strong>
+                  <br>
+                  <small class="text-success">{{ delivery.actual_delivery_time | date:'dd/MM/yyyy HH:mm' }}</small>
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="btn-group w-100" role="group">
+                  <button 
+                    *ngIf="delivery.delivery_status === 'pending'"
+                    type="button" 
+                    class="btn btn-sm btn-outline-info"
+                    (click)="updateDeliveryStatus(delivery.id, 'in_progress')"
+                  >
+                    <i class="bi bi-play-circle me-1"></i>
+                    Iniciar
+                  </button>
+                  <button 
+                    *ngIf="delivery.delivery_status === 'in_progress'"
+                    type="button" 
+                    class="btn btn-sm btn-outline-success"
+                    (click)="updateDeliveryStatus(delivery.id, 'delivered')"
+                  >
+                    <i class="bi bi-check-circle me-1"></i>
+                    Entregue
+                  </button>
+                  <button 
+                    *ngIf="delivery.delivery_status !== 'delivered' && delivery.delivery_status !== 'cancelled'"
+                    type="button" 
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="updateDeliveryStatus(delivery.id, 'cancelled')"
+                  >
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensagem quando não há entregas -->
+        <div *ngIf="deliveries.length === 0" class="text-center py-5">
+          <i class="bi bi-truck fs-1 text-muted mb-3"></i>
+          <h5 class="text-muted">Nenhuma entrega encontrada</h5>
+          <p class="text-muted">Não há entregas pendentes no momento.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estatísticas -->
+    <div *ngIf="deliveries.length > 0" class="row mt-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="bi bi-graph-up me-2"></i>
+              Resumo das Entregas
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row text-center">
+              <div class="col-md-3">
+                <div class="border-end">
+                  <h4 class="text-warning">{{ getPendingCount() }}</h4>
+                  <p class="text-muted mb-0">Pendentes</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="border-end">
+                  <h4 class="text-info">{{ getInProgressCount() }}</h4>
+                  <p class="text-muted mb-0">Em Andamento</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="border-end">
+                  <h4 class="text-success">{{ getDeliveredCount() }}</h4>
+                  <p class="text-muted mb-0">Entregues</p>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <h4 class="text-danger">{{ getCancelledCount() }}</h4>
+                <p class="text-muted mb-0">Canceladas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
